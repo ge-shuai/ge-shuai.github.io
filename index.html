@@ -452,6 +452,17 @@
     .project-card h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.28; letter-spacing: -0.035em; }
     .project-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
     .project-desc { margin: 18px 0 0; color: #514d47; font-size: 15px; }
+    .project-plain {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--green);
+      border-radius: 0 14px 14px 0;
+      background: var(--green-soft);
+      color: #3f554a;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .project-plain strong { color: var(--ink); }
     .project-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0; }
     .project-stat { padding: 13px 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.72); text-align: center; }
     .project-stat strong { display: block; font-size: 20px; line-height: 1.2; }
@@ -728,14 +739,15 @@
       </div>
       <div class="research-grid">
         <article class="project-card project-featured">
-          <div class="project-top"><span class="project-number">PROJECT / 01</span><span class="status-pill">已完成</span></div>
+          <div class="project-top"><span class="project-number">大研项目 / 01</span><span class="status-pill">已完成</span></div>
           <h3>人设激活干预的双因素跨带分解</h3>
           <p class="project-subtitle">身份确定人设剥离效力：层共享剥离深度曲线</p>
-          <p class="project-desc">基于 Qwen2.5-7B 与 Llama-3.1-8B，研究激活转向在人设剥离中的层级共享机制。通过 12 个连续层的对照实验，以 dropA 同时衡量人设剥离效力与下游任务损伤，并分析身份类型、模型规模和层区间的影响。</p>
+          <p class="project-desc">我想让大模型“忘掉”某种被设定的人格或身份，同时尽量不破坏它正常学习、推理和回答问题的能力。</p>
+          <div class="project-plain"><strong>我做了什么：</strong>拿两个不同的大模型做对照，一层一层测试，找出哪些层对“剥离人设”最关键，并检查剥离会不会带来副作用。</div>
           <div class="project-stats">
-            <div class="project-stat"><strong>2</strong><span>模型规模</span></div>
-            <div class="project-stat"><strong>12</strong><span>连续实验层</span></div>
-            <div class="project-stat"><strong>124,764</strong><span>Qwen 样本</span></div>
+            <div class="project-stat"><strong>2</strong><span>个大模型</span></div>
+            <div class="project-stat"><strong>12</strong><span>层逐层测试</span></div>
+            <div class="project-stat"><strong>124,764</strong><span>Qwen 测试样本</span></div>
           </div>
           <div class="tag-list"><span class="tag">大模型安全</span><span class="tag">激活干预</span><span class="tag">人设剥离</span><span class="tag">实验分析</span></div>
           <a class="project-link" href="assets/research-report.pdf" target="_blank" rel="noopener">阅读结题报告 <span aria-hidden="true">↗</span></a>

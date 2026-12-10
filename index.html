@@ -491,14 +491,15 @@
     }
     .drama-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(28px, 5vw, 54px); align-items: center; }
     .drama-art {
+      margin: 0;
       overflow: hidden;
       border: 2px solid var(--ink);
       border-radius: 26px;
-      background: var(--green);
+      background: white;
       box-shadow: 7px 7px 0 var(--ink);
       transform: rotate(-2deg);
     }
-    .drama-art svg { display: block; width: 100%; height: auto; }
+    .drama-art img { display: block; width: 100%; height: auto; }
     .drama-content .section-kicker { color: #8a3d3d; }
     .drama-content h2 { margin: 12px 0 0; font-size: clamp(38px, 5.5vw, 62px); line-height: 1.08; letter-spacing: -0.055em; }
     .drama-content h3 { margin: 26px 0 8px; font-size: 25px; letter-spacing: -0.025em; }
@@ -761,21 +762,9 @@
 
     <section class="drama-wrap section-shell" id="drama" aria-labelledby="drama-title">
       <div class="drama-grid">
-        <div class="drama-art">
-          <svg viewBox="0 0 520 380" role="img" aria-label="太阳与雨同时出现的《今天是太阳雨》主题插画">
-            <rect width="520" height="380" fill="#DDF4E8"/>
-            <circle cx="392" cy="92" r="58" fill="#FF6B6B" stroke="#232323" stroke-width="5"/>
-            <g stroke="#232323" stroke-width="5" stroke-linecap="round">
-              <path d="M392 16v-14M392 182v-14M316 92h-14M482 92h-14M340 40l-10-10M454 154l-10-10M444 40l10-10M340 154l-10 10"/>
-            </g>
-            <g stroke="#6CB8FF" stroke-width="9" stroke-linecap="round">
-              <path d="M88 76l-18 38M148 60l-18 38M208 76l-18 38M88 158l-18 38M148 142l-18 38M208 158l-18 38"/>
-            </g>
-            <path d="M54 300c58-74 112-74 168 0 54-72 112-72 170 0 35-45 67-52 98-20" fill="none" stroke="#232323" stroke-width="6" stroke-linecap="round"/>
-            <text x="260" y="346" text-anchor="middle" fill="#232323" font-size="38" font-weight="900" font-family="PingFang SC, Microsoft YaHei, sans-serif">今天是太阳雨</text>
-            <text x="260" y="372" text-anchor="middle" fill="#232323" font-size="12" font-weight="700" letter-spacing="4" font-family="ui-monospace, monospace">SUNSHINE + RAIN</text>
-          </svg>
-        </div>
+        <figure class="drama-art">
+          <img src="assets/sun-rain.jpg" alt="《今天是太阳雨》剧照：郑雨与陈砚周的合影，下方是陈砚周的手写台词" loading="lazy">
+        </figure>
         <div class="drama-content">
           <div class="section-kicker">03 / Drama Log</div>
           <h2 id="drama-title">屏幕日记</h2>

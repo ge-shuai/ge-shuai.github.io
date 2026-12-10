@@ -568,6 +568,53 @@
     .choir-photo img { display: block; width: 100%; aspect-ratio: 640 / 424; object-fit: cover; }
     .choir-photo figcaption { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; }
 
+    .music-block {
+      position: relative;
+      margin-top: 22px;
+      padding: clamp(22px, 3.5vw, 36px);
+      border: 2px solid var(--ink);
+      border-radius: 30px;
+      background: var(--ink);
+      color: white;
+      overflow: hidden;
+    }
+    .music-block::after {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -90px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: 0.32;
+    }
+    .music-heading { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .music-heading .section-kicker { color: var(--mint); }
+    .music-heading h3 { margin: 8px 0 0; font-size: clamp(26px, 3.5vw, 36px); line-height: 1.2; letter-spacing: -0.04em; }
+    .music-heading p { max-width: 430px; margin: 0; color: rgba(255, 255, 255, 0.66); font-size: 14px; }
+    .song-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .song-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .song-row:hover { transform: translateY(-2px); border-color: rgba(168, 230, 207, 0.46); background: rgba(168, 230, 207, 0.12); }
+    .song-index { color: var(--mint); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 800; }
+    .song-info { min-width: 0; }
+    .song-info strong { display: block; overflow: hidden; color: white; font-size: 14px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+    .song-info span { display: block; overflow: hidden; margin-top: 2px; color: rgba(255, 255, 255, 0.58); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .song-tag { padding: 4px 8px; border-radius: 999px; background: rgba(168, 230, 207, 0.14); color: var(--mint); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .music-footer { position: relative; z-index: 1; display: flex; justify-content: flex-end; margin-top: 18px; }
+    .music-playlist-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--green); color: white; font-size: 13px; font-weight: 800; }
+    .music-playlist-link:hover { background: #278461; }
+
     .contact-wrap {
       position: relative;
       margin-block: 108px 54px;
@@ -662,6 +709,9 @@
       .choir-heading { display: block; }
       .choir-heading p { margin-top: 10px; }
       .choir-grid { grid-template-columns: 1fr; }
+      .music-heading { display: block; }
+      .music-heading p { margin-top: 10px; }
+      .song-grid { grid-template-columns: 1fr; }
       .contact-wrap { margin-block: 78px 36px; border-radius: 28px; }
       .site-footer { padding-bottom: 24px; }
     }
@@ -871,6 +921,61 @@
             <img src="assets/choir-02.jpg" alt="合唱团在高雅艺术进校园活动中演出">
             <figcaption>演出记录 / 02</figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div class="music-block" id="music">
+        <div class="music-heading">
+          <div>
+            <div class="section-kicker">QQ MUSIC / RECENT FAVORITES</div>
+            <h3>最近在听</h3>
+          </div>
+          <p>从“我喜欢”歌单里挑了几首最近喜欢的歌。风格有点杂，但都是真心想循环的。</p>
+        </div>
+        <div class="song-grid">
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/000cuQPZ0n0D1B" target="_blank" rel="noopener">
+            <span class="song-index">01</span>
+            <span class="song-info"><strong>炙光</strong><span>张碧晨 / 侯明昊</span></span>
+            <span class="song-tag">影视 OST</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/002kM1vR3s6b5T" target="_blank" rel="noopener">
+            <span class="song-index">02</span>
+            <span class="song-info"><strong>似我似你</strong><span>张碧晨</span></span>
+            <span class="song-tag">影视 OST</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/003BSJQ10mR12I" target="_blank" rel="noopener">
+            <span class="song-index">03</span>
+            <span class="song-info"><strong>九万字</strong><span>黄诗扶</span></span>
+            <span class="song-tag">古风</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/0021brxe3u6FBx" target="_blank" rel="noopener">
+            <span class="song-index">04</span>
+            <span class="song-info"><strong>渡月橋 ～君 想ふ～</strong><span>仓木麻衣</span></span>
+            <span class="song-tag">日文</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/000qBZgr2uL9wX" target="_blank" rel="noopener">
+            <span class="song-index">05</span>
+            <span class="song-info"><strong>空心 (Live)</strong><span>黄霄雲 / 刘端端</span></span>
+            <span class="song-tag">Live</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/004HQ5jq4NxaLm" target="_blank" rel="noopener">
+            <span class="song-index">06</span>
+            <span class="song-info"><strong>如果要写年</strong><span>毛不易</span></span>
+            <span class="song-tag">民谣</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/0009VCI538FaGd" target="_blank" rel="noopener">
+            <span class="song-index">07</span>
+            <span class="song-info"><strong>北京东路的日子（毕业合唱版）</strong><span>九三 / 浅影阿</span></span>
+            <span class="song-tag">合唱</span>
+          </a>
+          <a class="song-row" href="https://y.qq.com/n/ryqq_v2/songDetail/002pfoDb2X1rN2" target="_blank" rel="noopener">
+            <span class="song-index">08</span>
+            <span class="song-info"><strong>我怀念的那个夏天</strong><span>陈卓璇</span></span>
+            <span class="song-tag">流行</span>
+          </a>
+        </div>
+        <div class="music-footer">
+          <a class="music-playlist-link" href="https://y.qq.com/n/ryqq_v2/playlist/2642736757" target="_blank" rel="noopener">打开完整歌单 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

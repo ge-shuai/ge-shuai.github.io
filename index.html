@@ -546,6 +546,28 @@
     .life-card p { max-width: 360px; margin: 8px 0 0; font-size: 14px; }
     .life-card small { position: absolute; top: 22px; right: 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
 
+    .choir-block {
+      margin-top: 22px;
+      padding: clamp(22px, 3.5vw, 36px);
+      border: 2px solid var(--ink);
+      border-radius: 30px;
+      background: var(--green-soft);
+    }
+    .choir-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .choir-heading h3 { margin: 8px 0 0; font-size: clamp(26px, 3.5vw, 36px); line-height: 1.2; letter-spacing: -0.04em; }
+    .choir-heading p { max-width: 430px; margin: 0; color: var(--muted); font-size: 14px; }
+    .choir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+    .choir-photo {
+      margin: 0;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 4px 4px 0 rgba(31, 42, 36, 0.14);
+    }
+    .choir-photo img { display: block; width: 100%; aspect-ratio: 640 / 424; object-fit: cover; }
+    .choir-photo figcaption { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; }
+
     .contact-wrap {
       position: relative;
       margin-block: 108px 54px;
@@ -637,6 +659,9 @@
       .life-section { padding-top: 78px; }
       .life-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, auto); }
       .life-card, .life-card:nth-child(1), .life-card:nth-child(5) { grid-column: auto; grid-row: auto; min-height: 180px; }
+      .choir-heading { display: block; }
+      .choir-heading p { margin-top: 10px; }
+      .choir-grid { grid-template-columns: 1fr; }
       .contact-wrap { margin-block: 78px 36px; border-radius: 28px; }
       .site-footer { padding-bottom: 24px; }
     }
@@ -815,7 +840,7 @@
         <article class="life-card">
           <small>LIFE / 03</small>
           <div class="life-symbol" aria-hidden="true">✳</div>
-          <div><h3>USTC 日常</h3><p>上课、科研、散步，偶尔发现一点小风景。</p></div>
+          <div><h3>USTC 日常</h3><p>上课、科研、散步，还有合唱团排练。</p></div>
         </article>
         <article class="life-card">
           <small>LIFE / 04</small>
@@ -827,6 +852,26 @@
           <div class="life-symbol" aria-hidden="true">◎</div>
           <div><h3>正在收集</h3><p>照片、歌单、书单，以及那些值得记住的小事。</p></div>
         </article>
+      </div>
+
+      <div class="choir-block" id="choir">
+        <div class="choir-heading">
+          <div>
+            <div class="section-kicker">USTC / CHOIR</div>
+            <h3>合唱团演出</h3>
+          </div>
+          <p>一些站在舞台上的瞬间。和很多人一起，把一首歌唱完。</p>
+        </div>
+        <div class="choir-grid">
+          <figure class="choir-photo">
+            <img src="assets/choir-01.jpg" alt="USTC 合唱团在舞台上演出">
+            <figcaption>演出记录 / 01</figcaption>
+          </figure>
+          <figure class="choir-photo">
+            <img src="assets/choir-02.jpg" alt="合唱团在高雅艺术进校园活动中演出">
+            <figcaption>演出记录 / 02</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 

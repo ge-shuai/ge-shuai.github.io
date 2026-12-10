@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>戈帅｜研究、追剧与生活</title>
+  <meta name="description" content="戈帅的个人主页。中国科学技术大学 2024 级网络空间安全本科生，记录科研项目、电视剧分享和生活碎片。">
+  <meta name="theme-color" content="#F7FBF8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --cream: #f7fbf8;
+      --paper: #ffffff;
+      --ink: #1f2a24;
+      --muted: #65736b;
+      --pink: #ff7a90;
+      --pink-soft: #ffe3e8;
+      --green: #2f9e73;
+      --green-soft: #ddf4e8;
+      --lime: #b7e4c0;
+      --blue: #6cb8ff;
+      --blue-soft: #dceeff;
+      --mint: #a8e6cf;
+      --mint-soft: #ddf7ec;
+      --purple: #b8a1ff;
+      --line: rgba(35, 35, 35, 0.14);
+      --shadow: 0 18px 50px rgba(35, 35, 35, 0.10);
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --radius-sm: 12px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(47, 158, 115, 0.16), transparent 26rem),
+        radial-gradient(circle at 90% 22%, rgba(108, 184, 255, 0.12), transparent 24rem),
+        var(--cream);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image: radial-gradient(rgba(35, 35, 35, 0.18) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--green); color: var(--ink); }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 999;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: white;
+      border-radius: 10px;
+      transform: translateY(-150%);
+      transition: transform 0.2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(calc(100% - 32px), var(--max));
+      margin: 16px auto 0;
+      padding: 10px 12px 10px 16px;
+      border: 1px solid rgba(35, 35, 35, 0.10);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.84);
+      box-shadow: 0 8px 30px rgba(35, 35, 35, 0.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--green);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 18px;
+      transform: rotate(-4deg);
+    }
+
+    .site-nav { display: flex; align-items: center; gap: 4px; }
+    .site-nav a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .site-nav a:hover,
+    .site-nav a.is-active {
+      color: var(--ink);
+      background: var(--green-soft);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin-inline: auto;
+    }
+    section[id] { scroll-margin-top: 110px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      align-items: center;
+      gap: clamp(32px, 6vw, 76px);
+      min-height: calc(100vh - 110px);
+      padding-block: 72px 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .eyebrow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.16);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(48px, 7.2vw, 88px);
+      line-height: 1.05;
+      letter-spacing: -0.065em;
+      font-weight: 900;
+    }
+    .hero h1 .highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+    .hero h1 .highlight::after {
+      content: "";
+      position: absolute;
+      left: -4%;
+      right: -6%;
+      bottom: 4%;
+      height: 28%;
+      z-index: -1;
+      border-radius: 8px 14px 10px 16px;
+      background: var(--lime);
+      transform: rotate(-1deg);
+    }
+    .hero-spark {
+      display: inline-block;
+      margin-left: 10px;
+      color: var(--green);
+      font-size: 0.45em;
+      vertical-align: top;
+      transform: rotate(10deg);
+    }
+
+    .hero-lead {
+      max-width: 590px;
+      margin: 26px 0 0;
+      color: #514d47;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 11px 20px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .button-primary { background: var(--green); color: white; }
+    .button-green { background: var(--green-soft); }
+    .button-mint { background: var(--mint); }
+    .button small { font-size: 12px; font-weight: 700; opacity: 0.68; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta span::before { content: "✳"; color: var(--pink); }
+
+    .hero-art { position: relative; min-height: 470px; }
+    .profile-card {
+      position: absolute;
+      inset: 28px 22px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 34px;
+      background: var(--green-soft);
+      box-shadow: 7px 8px 0 rgba(31, 42, 36, 0.18);
+      transform: rotate(1.5deg);
+      overflow: hidden;
+    }
+    .profile-card::before,
+    .profile-card::after {
+      content: "";
+      position: absolute;
+      border: 2px solid rgba(35, 35, 35, 0.14);
+      border-radius: 50%;
+    }
+    .profile-card::before { width: 240px; height: 240px; top: -110px; right: -80px; }
+    .profile-card::after { width: 160px; height: 160px; bottom: -70px; left: -60px; }
+
+    .profile-top {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 132px;
+      height: 132px;
+      border: 2px solid var(--ink);
+      border-radius: 38% 62% 54% 46% / 48% 42% 58% 52%;
+      background: var(--green);
+      box-shadow: 4px 4px 0 rgba(31, 42, 36, 0.14);
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+      transform: rotate(-3deg);
+    }
+    .avatar-spark {
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      color: var(--pink);
+      font-size: 30px;
+    }
+    .profile-card h2 { margin: 22px 0 0; font-size: 34px; line-height: 1.2; letter-spacing: -0.04em; }
+    .profile-card > p { margin: 2px 0 18px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .profile-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .profile-tags span {
+      padding: 5px 10px;
+      border: 1px solid rgba(35, 35, 35, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .profile-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(168, 230, 207, 0.18); }
+
+    .sticker {
+      position: absolute;
+      z-index: 2;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      box-shadow: 0 8px 20px rgba(31, 42, 36, 0.12);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sticker-green { top: 4px; left: 0; transform: rotate(-4deg); }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 26px;
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      padding: 14px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--green-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .status-strip span { display: inline-flex; align-items: center; gap: 8px; }
+    .status-strip span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    .section { padding-block: 104px 20px; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 0.34fr 0.66fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .section-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    .section-heading h2 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -0.05em; }
+    .section-heading p { max-width: 620px; margin: 14px 0 0; color: var(--muted); font-size: 16px; }
+
+    .about-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; }
+    .about-copy {
+      padding: clamp(26px, 4vw, 42px);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: 8px 8px 0 var(--green);
+    }
+    .about-copy p { margin: 0 0 18px; font-size: 17px; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { background: linear-gradient(transparent 58%, var(--green-soft) 58%); }
+    .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fact-card {
+      min-height: 126px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 248, 0.78);
+    }
+    .fact-card:nth-child(1) { background: var(--pink-soft); }
+    .fact-card:nth-child(2) { background: var(--blue-soft); }
+    .fact-card:nth-child(3) { background: var(--mint-soft); }
+    .fact-card:nth-child(4) { background: var(--green-soft); }
+    .fact-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .fact-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+    .fact-value { display: block; font-size: 17px; font-weight: 900; line-height: 1.45; }
+
+    .research-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(24px, 3.5vw, 36px);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: 7px 7px 0 rgba(35, 35, 35, 0.16);
+      overflow: hidden;
+    }
+    .project-featured { grid-row: span 2; background: #f4f9ff; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .project-number { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 900; letter-spacing: 0.10em; }
+    .status-pill { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--mint-soft); font-size: 12px; font-weight: 800; }
+    .status-pill.planned { background: var(--green-soft); }
+    .project-card h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.28; letter-spacing: -0.035em; }
+    .project-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .project-desc { margin: 18px 0 0; color: #514d47; font-size: 15px; }
+    .project-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0; }
+    .project-stat { padding: 13px 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.72); text-align: center; }
+    .project-stat strong { display: block; font-size: 20px; line-height: 1.2; }
+    .project-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 22px; }
+    .tag { padding: 5px 10px; border-radius: 999px; background: var(--blue-soft); font-size: 12px; font-weight: 800; }
+    .project-link {
+      display: inline-flex;
+      align-items: center; gap: 8px;
+      width: fit-content;
+      margin-top: 22px;
+      padding-bottom: 3px;
+      border-bottom: 2px solid var(--ink);
+      font-weight: 900;
+    }
+    .project-link:hover { color: #075a9c; }
+    .project-image {
+      width: 100%;
+      aspect-ratio: 16 / 8.2;
+      margin: 0 0 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      object-fit: cover;
+      background: white;
+    }
+    .project-planned { background: var(--green-soft); box-shadow: 7px 7px 0 var(--green); }
+    .project-planned .project-desc { margin-bottom: 8px; }
+    .planned-note { margin-top: 18px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+
+    .drama-wrap {
+      margin-top: 104px;
+      padding: clamp(26px, 5vw, 56px);
+      border: 2px solid var(--ink);
+      border-radius: 38px;
+      background: var(--pink-soft);
+      box-shadow: 10px 10px 0 var(--pink);
+    }
+    .drama-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(28px, 5vw, 54px); align-items: center; }
+    .drama-art {
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      background: var(--green);
+      box-shadow: 7px 7px 0 var(--ink);
+      transform: rotate(-2deg);
+    }
+    .drama-art svg { display: block; width: 100%; height: auto; }
+    .drama-content .section-kicker { color: #8a3d3d; }
+    .drama-content h2 { margin: 12px 0 0; font-size: clamp(38px, 5.5vw, 62px); line-height: 1.08; letter-spacing: -0.055em; }
+    .drama-content h3 { margin: 26px 0 8px; font-size: 25px; letter-spacing: -0.025em; }
+    .drama-content p { margin: 0; color: #5f4545; }
+    .drama-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+    .drama-meta span { padding: 5px 10px; border: 1px solid rgba(35, 35, 35, 0.18); border-radius: 999px; background: rgba(255, 253, 248, 0.62); font-size: 12px; font-weight: 800; }
+    .drama-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .drama-note { padding: 16px; border: 1px solid rgba(35, 35, 35, 0.16); border-radius: 16px; background: rgba(255, 253, 248, 0.58); }
+    .drama-note strong { display: block; margin-bottom: 5px; font-size: 13px; }
+    .drama-note span { color: #765b5b; font-size: 12px; line-height: 1.55; }
+
+    .life-section { padding-block: 108px 20px; }
+    .life-grid { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr; grid-template-rows: 210px 210px; gap: 16px; }
+    .life-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .life-card:hover { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 7px 8px 0 rgba(35, 35, 35, 0.16); }
+    .life-card:nth-child(1) { grid-row: span 2; background: var(--green); }
+    .life-card:nth-child(2) { background: var(--pink); }
+    .life-card:nth-child(3) { background: var(--blue); }
+    .life-card:nth-child(4) { background: var(--mint); }
+    .life-card:nth-child(5) { background: var(--paper); }
+    .life-symbol { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -0.08em; }
+    .life-card h3 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.035em; }
+    .life-card p { max-width: 360px; margin: 8px 0 0; font-size: 14px; }
+    .life-card small { position: absolute; top: 22px; right: 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+
+    .contact-wrap {
+      position: relative;
+      margin-block: 108px 54px;
+      padding: clamp(34px, 6vw, 70px);
+      border: 2px solid var(--ink);
+      border-radius: 38px;
+      background: var(--ink);
+      color: white;
+      overflow: hidden;
+    }
+    .contact-wrap::before,
+    .contact-wrap::after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); opacity: 0.95; }
+    .contact-wrap::before { width: 220px; height: 220px; right: -60px; top: -80px; background: var(--pink); }
+    .contact-wrap::after { width: 170px; height: 170px; left: -70px; bottom: -80px; background: var(--blue); }
+    .contact-content { position: relative; z-index: 1; max-width: 760px; }
+    .contact-content .section-kicker { color: var(--mint); }
+    .contact-content h2 { margin: 14px 0 18px; font-size: clamp(40px, 6vw, 68px); line-height: 1.08; letter-spacing: -0.055em; }
+    .contact-content p { max-width: 610px; margin: 0; color: rgba(255, 255, 255, 0.74); font-size: 17px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .contact-links .button { color: var(--ink); }
+    .contact-note { margin-top: 22px !important; font-size: 13px !important; color: rgba(255, 255, 255, 0.55) !important; }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      padding: 0 4px 34px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .footer-mark { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 56px; }
+      .hero-art { width: min(100%, 520px); min-height: 460px; margin-inline: auto; }
+      .section-heading { grid-template-columns: 1fr; gap: 10px; }
+      .about-grid, .research-grid, .drama-grid { grid-template-columns: 1fr; }
+      .project-featured { grid-row: auto; }
+      .life-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px 190px; }
+      .life-card:nth-child(1) { grid-row: span 2; }
+      .life-card:nth-child(5) { grid-column: span 2; }
+    }
+
+    @media (max-width: 680px) {
+      .site-header { margin-top: 10px; width: min(calc(100% - 20px), var(--max)); }
+      .menu-toggle { display: inline-flex; }
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+      .site-nav.is-open { display: flex; }
+      .site-nav a { padding: 11px 14px; }
+      .section-shell { width: min(calc(100% - 24px), var(--max)); }
+      .hero { padding-block: 42px 34px; gap: 30px; }
+      .hero h1 { font-size: clamp(46px, 15vw, 68px); }
+      .hero-lead { font-size: 16px; }
+      .hero-art { min-height: 390px; }
+      .profile-card { inset: 24px 10px 24px 8px; padding: 26px 20px; box-shadow: 5px 6px 0 rgba(31, 42, 36, 0.16); }
+      .avatar { width: 108px; height: 108px; font-size: 40px; }
+      .profile-card h2 { font-size: 29px; margin-top: 18px; }
+      .sticker { font-size: 12px; padding: 8px 11px; }
+      .status-strip { width: min(calc(100% - 24px), var(--max)); gap: 8px 16px; padding: 12px 14px; font-size: 12px; }
+      .section { padding-top: 78px; }
+      .about-copy { box-shadow: 5px 5px 0 var(--green); }
+      .fact-grid { grid-template-columns: 1fr 1fr; }
+      .fact-card { min-height: 112px; padding: 16px; }
+      .fact-value { font-size: 15px; }
+      .project-card { box-shadow: 5px 5px 0 rgba(35, 35, 35, 0.16); }
+      .project-stats { gap: 6px; }
+      .project-stat { padding: 11px 5px; }
+      .project-stat strong { font-size: 17px; }
+      .drama-wrap { margin-top: 78px; border-radius: 28px; box-shadow: 6px 6px 0 var(--pink); }
+      .drama-notes { grid-template-columns: 1fr; }
+      .life-section { padding-top: 78px; }
+      .life-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, auto); }
+      .life-card, .life-card:nth-child(1), .life-card:nth-child(5) { grid-column: auto; grid-row: auto; min-height: 180px; }
+      .contact-wrap { margin-block: 78px 36px; border-radius: 28px; }
+      .site-footer { padding-bottom: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="戈帅，回到首页">
+      <span class="brand-mark" aria-hidden="true">G.</span>
+      <span>戈帅</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#research">研究</a>
+      <a href="#drama">追剧</a>
+      <a href="#life">生活</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>USTC · 2024级 · 网络空间安全</p>
+        <h1>你好，我是<br><span class="highlight">戈帅</span><span class="hero-spark" aria-hidden="true">✳</span></h1>
+        <p class="hero-lead">在做研究，也在认真生活。这里记录我的科研项目、追剧日常，还有一些不值一提但很快乐的生活碎片。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#research">看看我在研究什么 <span aria-hidden="true">↗</span></a>
+          <a class="button button-green" href="#life">逛逛生活区 <small>LIFE</small></a>
+        </div>
+        <div class="hero-meta" role="group" aria-label="个人信息摘要">
+          <span>中国科学技术大学</span>
+          <span>网络空间安全</span>
+          <span>睡到自然醒中</span>
+        </div>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="戈帅的个人卡片插画">
+        <div class="profile-card">
+          <div class="profile-top"><span>PLAYER CARD</span><span>NO. 024</span></div>
+          <div class="avatar" aria-hidden="true">GS<span class="avatar-spark">✦</span></div>
+          <h2>戈帅</h2>
+          <p>Shuai Ge</p>
+          <div class="profile-tags">
+            <span>网安本科生</span>
+            <span>科研ing</span>
+            <span>追剧</span>
+          </div>
+          <div class="profile-status"><span class="status-dot" aria-hidden="true"></span>正在解锁：APT 检测</div>
+        </div>
+        <div class="sticker sticker-green">睡到自然醒</div>
+      </div>
+    </section>
+
+    <div class="status-strip" role="group" aria-label="最近状态">
+      <span>正在做 APT 检测</span>
+      <span>最近在看《今天是太阳雨》</span>
+      <span>睡到自然醒</span>
+      <span>慢慢来，比较快</span>
+    </div>
+
+    <section class="section section-shell" id="about">
+      <div class="section-heading">
+        <div class="section-kicker">01 / About</div>
+        <div>
+          <h2>一张不太正经的学生证</h2>
+          <p>先把最重要的信息放在这里，剩下的可以慢慢了解。</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>我是<strong>戈帅</strong>，中国科学技术大学 2024 级网络空间安全专业本科生。目前参与大学生研究计划，做过大模型激活干预、人设剥离和复杂网络分析相关的工作。</p>
+          <p>接下来准备开始 <strong>APT 检测</strong>方向的研究。科研之外，我喜欢看电视剧，也喜欢给生活留一点空白——比如睡到自然醒，或者发一会儿呆。</p>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-card"><span class="fact-label">真名</span><span class="fact-value">戈帅</span></div>
+          <div class="fact-card"><span class="fact-label">学校</span><span class="fact-value">中国科学技术大学</span></div>
+          <div class="fact-card"><span class="fact-label">专业</span><span class="fact-value">网络空间安全 · 2024级</span></div>
+          <div class="fact-card"><span class="fact-label">当前状态</span><span class="fact-value">APT 检测筹备中</span></div>
+          <div class="fact-card"><span class="fact-label">最近在看</span><span class="fact-value">《今天是太阳雨》</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="research">
+      <div class="section-heading">
+        <div class="section-kicker">02 / Research</div>
+        <div>
+          <h2>研究桌</h2>
+          <p>这里的东西可能有点硬核，但我会尽量说得清楚一点。慢慢做，认真记录。</p>
+        </div>
+      </div>
+      <div class="research-grid">
+        <article class="project-card project-featured">
+          <div class="project-top"><span class="project-number">PROJECT / 01</span><span class="status-pill">已完成</span></div>
+          <h3>人设激活干预的双因素跨带分解</h3>
+          <p class="project-subtitle">身份确定人设剥离效力：层共享剥离深度曲线</p>
+          <p class="project-desc">基于 Qwen2.5-7B 与 Llama-3.1-8B，研究激活转向在人设剥离中的层级共享机制。通过 12 个连续层的对照实验，以 dropA 同时衡量人设剥离效力与下游任务损伤，并分析身份类型、模型规模和层区间的影响。</p>
+          <div class="project-stats">
+            <div class="project-stat"><strong>2</strong><span>模型规模</span></div>
+            <div class="project-stat"><strong>12</strong><span>连续实验层</span></div>
+            <div class="project-stat"><strong>124,764</strong><span>Qwen 样本</span></div>
+          </div>
+          <div class="tag-list"><span class="tag">大模型安全</span><span class="tag">激活干预</span><span class="tag">人设剥离</span><span class="tag">实验分析</span></div>
+          <a class="project-link" href="assets/research-report.pdf" target="_blank" rel="noopener">阅读结题报告 <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top"><span class="project-number">PROJECT / 02</span><span class="status-pill">课程项目</span></div>
+          <img class="project-image" src="assets/caviar-phases.png" alt="CAVIAR 网络 11 个阶段的演化快照" loading="lazy">
+          <h3>CAVIAR 贩毒网络的复杂系统分析</h3>
+          <p class="project-desc">基于 110 名涉案人员、295 条有向通信弧和 11 个时间阶段，分析关键人物、社区结构、网络鲁棒性、链路预测与时序演化，并探索非关键节点抓捕对网络瓦解的影响。</p>
+          <div class="tag-list"><span class="tag">复杂网络</span><span class="tag">Python</span><span class="tag">数据分析</span></div>
+          <a class="project-link" href="https://github.com/ge-shuai/CSA_HW" target="_blank" rel="noopener">查看 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project-card project-planned">
+          <div class="project-top"><span class="project-number">PROJECT / 03</span><span class="status-pill planned">筹备中</span></div>
+          <h3>APT 检测研究</h3>
+          <p class="project-desc">计划围绕异常行为检测、攻击链建模与检测方法展开研究，从问题定义、数据与实验设计开始，慢慢把想法变成可验证的工作。</p>
+          <div class="tag-list"><span class="tag">APT 检测</span><span class="tag">异常行为</span><span class="tag">攻击链</span></div>
+          <div class="planned-note">// 正在翻开第一页</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="drama-wrap section-shell" id="drama" aria-labelledby="drama-title">
+      <div class="drama-grid">
+        <div class="drama-art">
+          <svg viewBox="0 0 520 380" role="img" aria-label="太阳与雨同时出现的《今天是太阳雨》主题插画">
+            <rect width="520" height="380" fill="#DDF4E8"/>
+            <circle cx="392" cy="92" r="58" fill="#FF6B6B" stroke="#232323" stroke-width="5"/>
+            <g stroke="#232323" stroke-width="5" stroke-linecap="round">
+              <path d="M392 16v-14M392 182v-14M316 92h-14M482 92h-14M340 40l-10-10M454 154l-10-10M444 40l10-10M340 154l-10 10"/>
+            </g>
+            <g stroke="#6CB8FF" stroke-width="9" stroke-linecap="round">
+              <path d="M88 76l-18 38M148 60l-18 38M208 76l-18 38M88 158l-18 38M148 142l-18 38M208 158l-18 38"/>
+            </g>
+            <path d="M54 300c58-74 112-74 168 0 54-72 112-72 170 0 35-45 67-52 98-20" fill="none" stroke="#232323" stroke-width="6" stroke-linecap="round"/>
+            <text x="260" y="346" text-anchor="middle" fill="#232323" font-size="38" font-weight="900" font-family="PingFang SC, Microsoft YaHei, sans-serif">今天是太阳雨</text>
+            <text x="260" y="372" text-anchor="middle" fill="#232323" font-size="12" font-weight="700" letter-spacing="4" font-family="ui-monospace, monospace">SUNSHINE + RAIN</text>
+          </svg>
+        </div>
+        <div class="drama-content">
+          <div class="section-kicker">03 / Drama Log</div>
+          <h2 id="drama-title">屏幕日记</h2>
+          <h3>《今天是太阳雨》</h3>
+          <div class="drama-meta"><span>正在看</span><span>青春治愈</span><span>全 24 集</span><span>杨超越 / 董思成</span></div>
+          <p>两个背着各自心事的人，在校园里慢慢靠近，也慢慢走出自己的低谷。这里会放一些不带严重剧透的观后感和追剧碎片。</p>
+          <a class="button button-primary" href="https://so.mgtv.com/so?k=%E4%BB%8A%E5%A4%A9%E6%98%AF%E5%A4%AA%E9%98%B3%E9%9B%A8" target="_blank" rel="noopener">去芒果TV看看 <span aria-hidden="true">↗</span></a>
+          <div class="drama-notes">
+            <div class="drama-note"><strong>追剧状态</strong><span>正在看，慢慢更新。</span></div>
+            <div class="drama-note"><strong>分享原则</strong><span>尽量不剧透，放心浏览。</span></div>
+            <div class="drama-note"><strong>下一个条目</strong><span>留给下一部让我停不下来的剧。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="life-section section-shell" id="life">
+      <div class="section-heading">
+        <div class="section-kicker">04 / Life</div>
+        <div>
+          <h2>生活碎片</h2>
+          <p>科研之外，我还有一些小小的快乐。这里不赶进度，只记录生活本来的样子。</p>
+        </div>
+      </div>
+      <div class="life-grid">
+        <article class="life-card">
+          <small>LIFE / 01</small>
+          <div class="life-symbol" aria-hidden="true">Zz</div>
+          <div><h3>睡到自然醒</h3><p>人生目标之一：把闹钟关掉，让太阳先上班。</p></div>
+        </article>
+        <article class="life-card">
+          <small>LIFE / 02</small>
+          <div class="life-symbol" aria-hidden="true">▶</div>
+          <div><h3>电视剧时间</h3><p>最近在看《今天是太阳雨》，观后感慢慢更新。</p></div>
+        </article>
+        <article class="life-card">
+          <small>LIFE / 03</small>
+          <div class="life-symbol" aria-hidden="true">✳</div>
+          <div><h3>USTC 日常</h3><p>上课、科研、散步，偶尔发现一点小风景。</p></div>
+        </article>
+        <article class="life-card">
+          <small>LIFE / 04</small>
+          <div class="life-symbol" aria-hidden="true">☁</div>
+          <div><h3>慢一点</h3><p>不把所有时间都安排满，留一点空白给生活。</p></div>
+        </article>
+        <article class="life-card">
+          <small>LIFE / 05</small>
+          <div class="life-symbol" aria-hidden="true">◎</div>
+          <div><h3>正在收集</h3><p>照片、歌单、书单，以及那些值得记住的小事。</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-wrap section-shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-content">
+        <div class="section-kicker">05 / Contact</div>
+        <h2 id="contact-title">来打个招呼</h2>
+        <p>如果你对我的研究、项目或追剧笔记感兴趣，欢迎写信。也欢迎来 GitHub 看看我最近在做什么。</p>
+        <div class="contact-links">
+          <a class="button button-green" href="mailto:gs18088639350@mail.ustc.edu.cn">发邮件 <span aria-hidden="true">↗</span></a>
+          <a class="button button-mint" href="https://github.com/ge-shuai" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="contact-note">通常在睡到自然醒之后回复。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><span class="footer-mark">© <span id="year">2026</span> 戈帅</span> · 研究、追剧与生活</span>
+    <span>Made with curiosity &amp; sunshine.</span>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#site-nav');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '收起' : '菜单';
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '菜单';
+      });
+    });
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    const navLinks = [...document.querySelectorAll('.site-nav a')];
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+      sections.forEach((section) => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
+
